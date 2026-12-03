@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "buildCommand": "npm run install:all && cd backend && npx prisma generate && cd .. && npm run build",
+  "outputDirectory": "frontend/dist",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
