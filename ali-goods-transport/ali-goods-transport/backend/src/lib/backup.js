@@ -1,4 +1,4 @@
-import fs from 'fs';
+﻿import fs from 'fs';
 import path from 'path';
 import cron from 'node-cron';
 import { fileURLToPath } from 'url';
@@ -9,7 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export const dbPath = path.resolve(__dirname, '../../prisma/ali_goods.db');
-export const backupDir = path.resolve(__dirname, '../../backups');
+export const backupDir = process.env.VERCEL ? '/tmp/backups' : path.resolve(__dirname, '../../backups');
 
 fs.mkdirSync(backupDir, { recursive: true });
 
@@ -120,3 +120,4 @@ export function startAutoBackupScheduler() {
     }
   });
 }
+
