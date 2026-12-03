@@ -1,5 +1,6 @@
-generator client {
+﻿generator client {
   provider = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
@@ -495,3 +496,4 @@ model AuditLog {
   @@index([createdAt])
   @@map("audit_logs")
 }
+
