@@ -1,14 +1,17 @@
-import multer from 'multer';
+﻿import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const uploadRoot = path.resolve(__dirname, '../../uploads');
+const isVercel = Boolean(process.env.VERCEL);
+const uploadRoot = isVercel ? '/tmp/uploads' : path.resolve(__dirname, '../../uploads');
+const backupTempDir = isVercel ? '/tmp/backups/temp' : path.resolve(__dirname, '../../backups/temp');
 
 fs.mkdirSync(path.join(uploadRoot, 'receipts'), { recursive: true });
 fs.mkdirSync(path.join(uploadRoot, 'logos'), { recursive: true });
+fs.mkdirSync(backupTempDir, { recursive: true });
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -28,6 +31,6 @@ export const upload = multer({
 });
 
 export const backupUpload = multer({
-  dest: path.resolve(__dirname, '../../backups/temp'),
+  dest: backupTempDir,
   limits: { fileSize: 100 * 1024 * 1024 },
 });
